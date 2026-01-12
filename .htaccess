@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# If the request is for an existing file or directory, do nothing
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Remove .php extension from URLs (optional, for direct .php files)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([a-zA-Z0-9_-]+)$ $1.php [L]
+
+# Route /page to index.php?page=page
+RewriteRule ^([a-zA-Z0-9_-]+)$ index.php?page=$1 [QSA,L]
+
+# For service details with id (e.g., /service-details/2)
+RewriteRule ^service-details/([0-9]+)$ index.php?page=service-details&id=$1 [QSA,L]
+
+# Home page
+RewriteRule ^$ index.php [L]
